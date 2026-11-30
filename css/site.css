@@ -1,0 +1,319 @@
+/* Craig Baxter's CV site. The design follows the CV (cv.html): same tokens, fonts, hero,
+   timeline and skill chips, laid out for the screen with motion added. */
+
+:root {
+  --bg: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-heading: #0a0a0a;
+  --text-secondary: #374151;
+  --text-caption: #4b5563;
+  --text-muted: #6b7280;
+  --accent: #4338ca;
+  --accent-secondary: #8a7f72;
+  --border: #d1d5db;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Geist", Arial, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+/* Dark colours match the GitHub profile banner's. */
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --text-primary: #e6edf3;
+  --text-heading: #f0f6fc;
+  --text-secondary: #c9d1d9;
+  --text-caption: #b1bac4;
+  --text-muted: #8b949e;
+  --accent: #8b8cf6;
+  --accent-secondary: #b3a899;
+  --border: #30363d;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117;
+    --text-primary: #e6edf3;
+    --text-heading: #f0f6fc;
+    --text-secondary: #c9d1d9;
+    --text-caption: #b1bac4;
+    --text-muted: #8b949e;
+    --accent: #8b8cf6;
+    --accent-secondary: #b3a899;
+    --border: #30363d;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent); text-underline-offset: 4px; transition: text-decoration-color 0.2s, color 0.2s; }
+a:hover { text-decoration-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.skip-link { position: absolute; left: 16px; top: -48px; z-index: 20; padding: 8px 12px; background: var(--accent); color: #fff; }
+.skip-link:focus { top: 12px; }
+
+.page { max-width: 1184px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 720px) { .page { padding: 0 40px; } }
+
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.eyebrow--gold { color: var(--accent-secondary); }
+.label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+
+/* Brand icons, added by site.js from data-icon */
+.icon { flex: none; width: 14px; height: 14px; }
+.icon--outline { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
+
+/* Top bar: sticky, and frosted once the page has scrolled under it */
+.topbar { position: sticky; top: 0; z-index: 10; transition: background-color 0.3s, backdrop-filter 0.3s, box-shadow 0.3s; }
+.topbar-inner { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; padding-top: 24px; padding-bottom: 16px; }
+.topbar-inner::after { content: ""; position: absolute; left: 50%; bottom: 0; width: min(100% - 32px, 1104px); height: 1px; background: var(--border); translate: -50% 0; transition: opacity 0.3s; }
+.scrolled .topbar { background: color-mix(in oklab, var(--bg) 78%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--border); }
+.scrolled .topbar-inner { padding-top: 14px; padding-bottom: 14px; }
+.scrolled .topbar-inner::after { opacity: 0; }
+.topbar-inner { transition: padding 0.3s; }
+.topbar-links { display: flex; align-items: center; gap: 18px; font-size: 13px; letter-spacing: 0.06em; color: var(--text-muted); }
+.pill { padding: 3px 12px; border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: 999px; color: var(--accent); text-decoration: none; }
+.pill:hover { background: color-mix(in oklab, var(--accent) 10%, transparent); }
+.theme-toggle { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: block; }
+}
+@media (max-width: 560px) {
+  .topbar-title { display: none; }
+  .topbar-inner { justify-content: flex-end; }
+  .topbar-links { gap: 14px; }
+}
+
+/* Hero */
+.hero { position: relative; z-index: 0; padding: clamp(40px, 8vw, 88px) 0 clamp(48px, 6vw, 88px); }
+.name {
+  margin-top: 18px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(64px, 13vw, 148px);
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.name > span { display: block; }
+.surname-wrap { margin-left: 0.55em; }
+.surname { position: relative; display: inline-block; padding-bottom: 0.12em; font-style: italic; }
+.hatch { position: absolute; z-index: -1; pointer-events: none; }
+
+.tagline-wrap { position: relative; max-width: 560px; margin: 28px 0 0 calc(0.55 * clamp(64px, 13vw, 148px)); padding-left: 24px; }
+.tagline-wrap::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 1px; background: color-mix(in oklab, var(--accent) 50%, transparent); transform-origin: top; }
+.tagline { font-size: clamp(16px, 1.6vw, 19px); line-height: 1.7; color: var(--text-secondary); }
+.pdf-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; color: var(--text-muted); }
+.pdf-link:hover { color: var(--accent); }
+.pdf-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 560px) {
+  .surname-wrap { margin-left: 0.3em; }
+  .tagline-wrap { margin-left: 0; }
+}
+
+/* Sections, each with a big faded number behind its heading. The number is CSS content,
+   so it isn't part of the page's text for readers and crawlers. */
+.section { position: relative; z-index: 0; padding-top: 40px; border-top: 1px solid var(--border); }
+.section + .section, .main-grid, .main-grid + .section { margin-top: 72px; }
+.section[data-num]::before {
+  content: attr(data-num);
+  position: absolute;
+  z-index: -1;
+  top: 6px;
+  left: -10px;
+  font-family: var(--serif);
+  font-size: clamp(110px, 12vw, 150px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent-secondary);
+  opacity: 0.11;
+  pointer-events: none;
+}
+.section-title { margin-top: 10px; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; color: var(--text-heading); }
+.section-sub { margin-top: 10px; max-width: 520px; font-size: 15px; line-height: 1.7; color: var(--text-muted); }
+.nowrap { white-space: nowrap; }
+/* "Games, Banking, Media, Agency," stays on one line: the heading scales with its column
+   (a container query) so the line always just fits, up to the usual title size. */
+.section:has(> .section-title--fit) { container-type: inline-size; }
+/* The line is 14.68em wide in Fraunces, so 6.6% of the column fills about 97% of it. */
+.section-title--fit { font-size: min(42px, 6.6cqi); }
+
+/* Hero logo stage: a large tech logo beside the name. site.js cycles through them: the outline
+   draws on, two accent dashes chase round it, the CV's hatching fills it, then it fades out. */
+.logo-stage { position: absolute; z-index: -1; top: clamp(24px, 4vw, 56px); right: 0; width: clamp(280px, 30vw, 400px); aspect-ratio: 1; pointer-events: none; }
+@media (max-width: 899px) { .logo-stage { display: none; } }
+.stage-logo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: opacity 0.9s ease; }
+.stage-logo.leaving { opacity: 0; }
+.stage-logo path { fill: none; vector-effect: none; }
+.logo-outline { stroke: color-mix(in oklab, var(--text-primary) 22%, transparent); stroke-width: 0.06; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.logo-comet { stroke: var(--accent); stroke-width: 0.09; stroke-linecap: round; stroke-dasharray: 7 93; opacity: 0; }
+.logo-fill { opacity: 0; }
+.logo-hatch line { stroke: var(--accent); stroke-width: 0.05; }
+
+/* Drifting background shapes: a fixed canvas behind the page, drawn by site.js. */
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ambient canvas { display: block; }
+
+/* Experience left, skills and education right; one column on narrower screens, left first.
+   One rule runs across both columns, so the columns' own top rules are dropped. */
+.hero + .main-grid { margin-top: 0; }
+.main-grid { display: grid; gap: 72px; border-top: 1px solid var(--border); }
+.main-grid > .section, .aside > .section { margin-top: 0; }
+.main-grid > .section, .aside > .section:first-child { border-top: 0; }
+.aside { display: grid; gap: 72px; align-content: start; }
+@media (max-width: 999px) {
+  /* Stacked: skills sits below experience, so it gets its divider back. */
+  .aside > .section:first-child { border-top: 1px solid var(--border); }
+}
+@media (min-width: 1000px) {
+  .main-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 64px; }
+}
+
+/* Timeline */
+.timeline { margin-top: 32px; list-style: none; }
+.job { display: grid; grid-template-columns: 16px 1fr; column-gap: 20px; }
+.job-rail { position: relative; display: flex; flex-direction: column; align-items: center; }
+.job-dot { position: relative; display: grid; place-items: center; flex: none; width: 16px; height: 16px; margin-top: 3px; background: color-mix(in oklab, var(--accent) 15%, transparent); }
+.job-dot::after { content: ""; width: 8px; height: 8px; background: var(--accent); }
+/* The rail: a faint track, with an accent fill that site.js grows as you scroll (--fill). */
+.job-line { position: relative; flex: 1; width: 1px; background: color-mix(in oklab, var(--accent) 14%, transparent); }
+.job-line::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in oklab, var(--accent) 60%, transparent), color-mix(in oklab, var(--accent) 30%, transparent)); transform-origin: top; transform: scaleY(var(--fill, 1)); }
+.job:last-child .job-line { display: none; }
+.job-body { padding-bottom: 36px; }
+.job:last-child .job-body { padding-bottom: 0; }
+.job-date { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.job-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 4px; }
+.job-head h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2.2vw, 26px); line-height: 1.25; color: var(--text-heading); }
+.job-org { font-size: 15px; color: var(--text-secondary); }
+.company { display: inline-flex; align-items: center; gap: 7px; }
+.logo { width: 16px; height: 16px; border-radius: 3px; object-fit: contain; }
+
+.bullets { margin-top: 12px; padding-left: 18px; list-style: disc outside; }
+.bullets li { padding-left: 4px; font-size: 15px; line-height: 1.65; color: var(--text-caption); }
+.bullets li + li { margin-top: 6px; }
+.bullets li::marker { color: color-mix(in oklab, var(--accent) 70%, transparent); }
+.bullets strong { font-weight: 600; color: var(--text-secondary); }
+
+/* Skills */
+.skill-groups { display: grid; gap: 20px; margin-top: 28px; }
+.skill-group .eyebrow { font-size: 11px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; list-style: none; }
+.chips li { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border: 1px solid var(--border); font-size: 13.5px; line-height: 1.4; color: var(--text-secondary); transition: border-color 0.2s, transform 0.2s var(--ease-out), background-color 0.2s; }
+.chips li:hover { border-color: color-mix(in oklab, var(--accent) 55%, transparent); background: color-mix(in oklab, var(--accent) 6%, transparent); transform: translateY(-1px); }
+
+/* Projects: details on the left, what it does on the right */
+.projects { margin-top: 28px; }
+.project { display: grid; gap: 12px 48px; padding: 28px 0; border-top: 1px solid var(--border); }
+.project:first-child { border-top: 0; padding-top: 8px; }
+@media (min-width: 860px) { .project { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); } .project .bullets { margin-top: 4px; } }
+.project h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.2; color: var(--text-heading); }
+.project-kind { margin-top: 4px; font-size: 15px; color: var(--text-secondary); }
+.stack { margin-top: 8px; font-size: 11px; line-height: 1.6; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-secondary); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; font-size: 14px; color: var(--accent); }
+
+/* Contact */
+.contact-row { display: flex; flex-wrap: wrap; gap: 20px 0; margin-top: 24px; }
+.contact-row > div { padding: 0 28px; border-left: 1px solid var(--border); }
+.contact-row > div:first-child { padding-left: 0; border-left: 0; }
+.contact-row dd { display: flex; align-items: center; gap: 7px; margin-top: 4px; font-size: 16px; color: var(--text-primary); }
+.contact-row dd a { display: inline-flex; align-items: center; gap: 7px; }
+@media (max-width: 640px) {
+  .contact-row { display: grid; gap: 18px; }
+  .contact-row > div { padding: 0; border-left: 0; }
+}
+
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 96px; padding-top: 24px; padding-bottom: 40px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+
+/* ---- Motion ---------------------------------------------------------------------------
+   Everything starts visible. Only with JS running and motion allowed does site.js add
+   .js, which hides what's about to animate in. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero intro */
+  .js .char { display: inline-block; opacity: 0; transform: translateY(0.35em); }
+  .js .surname { opacity: 0; transform: translateY(0.2em); }
+  .js .hero-role, .js .tagline, .js .pdf-link { opacity: 0; transform: translateY(10px); }
+  .js .tagline-wrap::before { transform: scaleY(0); }
+  .js .hatch { opacity: 0; clip-path: inset(0 100% 0 0); }
+
+  .intro .char { animation: rise 0.9s var(--ease-out) forwards; animation-delay: calc(0.25s + var(--i) * 0.06s); }
+  .intro .hero-role { animation: rise 0.7s var(--ease-out) 0.1s forwards; }
+  .intro .surname { animation: rise 1s var(--ease-out) 0.6s forwards; }
+  /* The shadow starts tucked behind "Baxter", then slides out to its offset while the hatching draws in. */
+  .intro .hatch { animation: hatch-in 1.1s var(--ease-out) 0.9s forwards; }
+  .intro .tagline-wrap::before { animation: grow 0.9s var(--ease-out) 0.95s forwards; }
+  /* The tagline's delay is INTRO_MS in site.js, which starts the rest of the page with it. */
+  .intro .tagline { animation: rise 0.8s var(--ease-out) 1.1s forwards; }
+  .intro .pdf-link { animation: rise 0.8s var(--ease-out) 1.25s forwards; }
+
+  /* Scroll reveals: fade up as they come into view, staggered within a section (--d). */
+  .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); transition-delay: var(--d, 0s); }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+
+  /* Section numbers rise through a mask as a gold outline, then fill and settle to their faint tint. */
+  .js .section[data-num]::before { opacity: 0; }
+  .js .section[data-num].in::before { animation: number-in 1.6s var(--ease-out) 0.15s both; }
+
+  /* Hero logo: draw the outline, then the hatching fades in and the dashes start chasing. */
+  .stage-logo.drawing .logo-outline { animation: draw 2s var(--ease-out) both; }
+  .stage-logo.drawing .logo-fill { animation: fade-to 1.4s ease 1.2s forwards; }
+  .stage-logo.drawing .logo-comet { animation: comet 5s linear 0.8s infinite, fade-to-1 0.6s ease 0.8s forwards; }
+  .stage-logo.drawing .logo-comet + .logo-comet { animation-delay: 3.3s, 0.8s; }
+  .logo-stage.paused .stage-logo * { animation-play-state: paused !important; }
+
+  /* Background shapes fade in once the hero intro is done. */
+  .js .ambient { opacity: 0; transition: opacity 2s ease; }
+  .js .ambient.on { opacity: 1; }
+
+  /* Chips pop in one after another once their group is in view. */
+  .js .skill-group .chips li { opacity: 0; transform: translateY(6px) scale(0.96); }
+  .js .skill-group.in .chips li { animation: chip-in 0.45s var(--ease-out) forwards; animation-delay: calc(var(--d, 0s) + 0.15s + var(--c) * 0.04s); }
+
+  /* Timeline markers pop and glow as the rail reaches them. */
+  .js .job-dot { transform: scale(0.4); opacity: 0.3; transition: transform 0.5s var(--ease-out), opacity 0.5s; }
+  .js .job.on .job-dot { transform: none; opacity: 1; animation: dot-glow 1.4s ease-out; }
+  .js .job-line::after { transform: scaleY(var(--fill, 0)); }
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes grow { to { transform: scaleY(1); } }
+@keyframes hatch-in {
+  from { opacity: 1; clip-path: inset(0 100% 0 0); translate: calc(-1 * var(--offset)) calc(-1 * var(--offset)); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); translate: 0 0; }
+}
+@keyframes chip-in { to { opacity: 1; transform: none; } }
+@keyframes number-in {
+  0% { opacity: 1; clip-path: inset(100% 0 0 0); transform: translateY(24px); color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--accent-secondary) 70%, transparent); }
+  55% { opacity: 1; clip-path: inset(0 0 0 0); transform: none; color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--accent-secondary) 70%, transparent); }
+  100% { opacity: 0.11; clip-path: inset(0 0 0 0); transform: none; color: var(--accent-secondary); -webkit-text-stroke: 1px transparent; }
+}
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes fade-to { to { opacity: 0.4; } }
+@keyframes fade-to-1 { to { opacity: 1; } }
+@keyframes comet { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@keyframes dot-glow {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 45%, transparent); }
+  100% { box-shadow: 0 0 0 12px color-mix(in oklab, var(--accent) 0%, transparent); }
+}
+
+@media print {
+  .topbar, .theme-toggle, .skip-link { display: none; }
+  .section[data-num]::before { display: none; }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "craig-97.github.io",
+  "private": true,
+  "description": "Craig Baxter's interactive CV, served by GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "extract-assets": "node scripts/extract-assets.mjs",
+    "build-pdf": "node scripts/build-pdf.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}
