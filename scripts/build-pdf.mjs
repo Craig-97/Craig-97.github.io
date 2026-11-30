@@ -17,9 +17,12 @@ const phoneRows = html.match(phoneRow)?.length ?? 0;
 html = html.replace(phoneRow, '');
 
 // Link back to the website from the top bar, first and in the accent colour so it stands out.
-const nav = '<nav class="topbar-links" aria-label="Profiles">';
-if (!html.includes(nav)) throw new Error('Top bar links not found in the CV, so the website link has nowhere to go');
-html = html.replace(nav, `${nav}\n        <a href="${SITE_URL}" style="color: var(--accent)">Interactive CV</a>`);
+// The CV has this link itself now; it's only added here if it's missing, so it never doubles up.
+if (!html.includes(`href="${SITE_URL}"`)) {
+  const nav = '<nav class="topbar-links" aria-label="Profiles">';
+  if (!html.includes(nav)) throw new Error('Top bar links not found in the CV, so the website link has nowhere to go');
+  html = html.replace(nav, `${nav}\n        <a href="${SITE_URL}" style="color: var(--accent)">Interactive CV</a>`);
+}
 
 // Fail rather than publish a phone number the patterns above missed.
 // A general UK phone pattern, so the number itself never appears in this public repo.
