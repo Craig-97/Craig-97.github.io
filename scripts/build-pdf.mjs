@@ -12,8 +12,9 @@ if (!cvPath) throw new Error('Pass the path to the CV HTML: node ' + path.relati
 const SITE_URL = 'https://craig-97.github.io/';
 
 let html = fs.readFileSync(cvPath, 'utf8');
-// The phone number as a labelled row (older CV layouts) or as a link in the top bar (current layout).
-const phoneRow = /\s*<div><dt class="label">Phone<\/dt><dd><a href="tel:[^"]*">[^<]*<\/a><\/dd><\/div>|\s*<a href="tel:[^"]*">[^<]*<\/a>/g;
+// The phone number as a labelled row (older CV layouts) or as a link in the top bar (current layout),
+// whatever attributes (such as data-icon) follow its href.
+const phoneRow = /\s*<div><dt class="label">Phone<\/dt><dd><a href="tel:[^"]*">[^<]*<\/a><\/dd><\/div>|\s*<a href="tel:[^"]*"[^>]*>[^<]*<\/a>/g;
 const phoneRows = html.match(phoneRow)?.length ?? 0;
 html = html.replace(phoneRow, '');
 
