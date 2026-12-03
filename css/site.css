@@ -224,6 +224,9 @@ a:hover { text-decoration-color: var(--accent); }
 .projects { margin-top: 28px; }
 .project { display: grid; gap: 12px 48px; padding: 28px 0; border-top: 1px solid var(--border); }
 .project:first-child { border-top: 0; padding-top: 8px; }
+/* The space under the last project matches the space above the section's heading. */
+.project:last-child { padding-bottom: 0; }
+.section--wide + .contact { margin-top: 40px; }
 @media (min-width: 860px) { .project { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); } .project .bullets { margin-top: 4px; } }
 .project h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.2; color: var(--text-heading); }
 .project-kind { margin-top: 4px; font-size: 15px; color: var(--text-secondary); }
